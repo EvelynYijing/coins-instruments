@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #111111;
+  --paper: #efe9dc;
+  --ink: #1a1a1a;
+  --muted: #544f45;
+  --gold: #b58f42;
+  --gold-soft: #dcc48f;
+  --line: rgba(76, 63, 37, 0.24);
+  --shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 10% 10%, #242424 0%, var(--bg) 60%);
+  color: var(--ink);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(980px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.coin-list {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.coin {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: grab;
+}
+
+.coin:active {
+  cursor: grabbing;
+}
+
+.coin-disc {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #463413;
+  border: 2px solid #8f7136;
+  background:
+    radial-gradient(circle at 30% 30%, #f6e2b4 0%, #d6af60 45%, #ba8f41 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25), 0 6px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease;
+}
+
+.coin:hover .coin-disc {
+  transform: translateY(-3px);
+}
+
+.machine {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #f7f2e7;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.machine-top {
+  background: #1f1f1f;
+  color: #f6f1e3;
+  border-radius: 10px;
+  border: 1px solid #2f2f2f;
+  padding: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.machine-top h2 {
+  font-size: 1rem;
+}
+
+.slot {
+  width: min(280px, 96%);
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid #606060;
+  background: linear-gradient(180deg, #363636 0%, #1a1a1a 100%);
+  position: relative;
+}
+
+.slot::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: #0d0d0d;
+}
+
+.slot.over {
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 0 1px rgba(181, 143, 66, 0.4), 0 0 14px rgba(181, 143, 66, 0.3);
+}
+
+.machine-window {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 12px;
+}
+
+.machine-window h3 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.instrument-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.instrument {
+  border: 1px solid rgba(84, 70, 43, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 10px;
+  min-height: 74px;
+}
+
+.instrument.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(181, 143, 66, 0.3);
+}
+
+.instrument-name {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.instrument-meta {
+  font-size: 0.82rem;
+  color: #4a4438;
+}
+
+.delivery-slot {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #4f4738;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.status {
+  margin: 0;
+  font-weight: 600;
+  color: #3e372b;
+}
+
+.hover-info {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%) translateY(-2px);
+  width: 230px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+  padding: 8px 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 10;
+}
+
+.hover-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hover-meta {
+  font-size: 0.8rem;
+  color: #3f3a30;
+  margin-bottom: 6px;
+}
+
+.hover-story {
+  font-size: 0.78rem;
+  color: #302b22;
+  line-height: 1.35;
+}
+
+.coin:hover .hover-info,
+.coin:focus-within .hover-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .instrument-grid {
+    grid-template-columns: 1fr;
+  }
+}

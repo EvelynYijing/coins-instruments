@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coin to Instrument</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles-gacha.css?v=3" />
+  </head>
+  <body class="intro-active">
+    <section id="introScreen" class="intro-screen" aria-label="Startscreen">
+      <div class="intro-content">
+        <h1 class="intro-brand">Coins to Chords</h1>
+        <h1 class="intro-title">What happens when value resonates?</h1>
+        <button id="introCoin" class="intro-coin" type="button" aria-label="Start">
+          <span class="intro-click">click me</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="app">
+      <div id="coinList" class="coin-list" aria-label="Münzenliste"></div>
+
+      <section class="panel panel-main">
+        <div class="machine" aria-label="Vending Machine">
+          <div class="machine-top">
+            <h2>What happens when value resonates?</h2>
+          </div>
+
+          <div class="machine-body">
+            <div class="machine-left-column">
+              <div class="machine-window">
+                <h3>Instrumente</h3>
+                <div id="instrumentGrid" class="instrument-grid"></div>
+              </div>
+            </div>
+
+            <aside class="machine-right-column" aria-label="Coin Slot Modul">
+              <div class="slot-panel-title">Insert coin ...</div>
+              <div
+                id="slot"
+                class="slot"
+                aria-label="Münzschlitz"
+                role="button"
+                tabindex="0"
+              ></div>
+              <div class="delivery-slot" aria-label="Ticketausgabe">
+                <div id="coinDisplay" class="coin-display-led" aria-live="polite"></div>
+              </div>
+              <div class="epoch-label">EPOCH</div>
+              <div class="epoch-grid" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span><span>4</span>
+              </div>
+              <div class="slot-led" aria-hidden="true"></div>
+            </aside>
+          </div>
+
+          <p id="status" class="status" aria-live="polite">Warte auf eine Münze …</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script-gacha.js?v=3"></script>
+  </body>
+</html>
